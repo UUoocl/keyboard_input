@@ -260,14 +260,7 @@
             "websocketConnections": [],
             "actionQueues": []
         },
-        "scripts-tool": [
-            {
-                "path": "/Users/jonwood/Documents/myGithub/keyboard_input/get_keyboard_key.py",
-                "settings": {
-                    "source": "Value"
-                }
-            }
-        ],
+        "scripts-tool": [],
         "output-timer": {
             "streamTimerHours": 0,
             "streamTimerMinutes": 0,
