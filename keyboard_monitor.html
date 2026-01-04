@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Keyboard Monitor</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #1e1e1e;
+            color: #d4d4d4;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            padding: 20px;
+            margin: 0;
+            overflow: hidden; /* Hide scrollbars for overlay use */
+        }
+        .card {
+            background-color: #252526;
+            border-left: 5px solid #007acc;
+            border-radius: 3px;
+            padding: 10px 15px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+            transition: background-color 0.2s;
+        }
+        .card.active {
+            background-color: #37373d;
+        }
+        .header {
+            font-size: 0.9em;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #808080;
+            margin-bottom: 8px;
+            display: flex;
+            justify-content: space-between;
+        }
+        .content {
+            font-family: 'Consolas', 'Courier New', monospace;
+            font-size: 1.1em;
+            display: flex; /* Changed from grid for single text flow */
+            flex-wrap: wrap;
+            gap: 5px;
+            align-items: center;
+        }
+        .key-display {
+            font-size: 2em;
+            font-weight: bold;
+            color: #ce9178;
+        }
+        .history-item {
+            font-size: 0.9em;
+            color: #569cd6;
+            background: #1e1e1e;
+            padding: 2px 6px;
+            border-radius: 3px;
+            opacity: 0.8;
+        }
+        /* Specific border colors for different events */
+        #key-card { border-left-color: #dcdcaa; } /* Yellowish for key */
+        #history-card { border-left-color: #9cdcfe; } /* Light blue for history */
+    </style>
+</head>
+<body>
+    <div class="card" id="key-card">
+        <div class="header">
+            <span>Last Key Input</span>
+            <span id="key-status"></span>
+        </div>
+        <div class="content" id="key-content">
+            <span class="key-display">Waiting...</span>
+        </div>
+    </div>
+
+    <div class="card" id="history-card">
+        <div class="header">Key History</div>
+        <div class="content" id="history-content">
+            <!-- History items will be added here -->
+            <span style="color: #606060;">...</span>
+        </div>
+    </div>
+
+    <script>
+        // Create broadcast channel for keyboard events
+        const keyboardChannel = new BroadcastChannel('keyboard_event');
+
+        const maxHistory = 8;
+        const historyQueue = [];
+
+        function setContent(elementId, html) {
+            document.getElementById(elementId).innerHTML = html;
+        }
+
+        function flashCard(cardId) {
+            const card = document.getElementById(cardId);
+            card.classList.remove('active');
+            void card.offsetWidth; // trigger reflow
+            card.classList.add('active');
+            setTimeout(() => card.classList.remove('active'), 200);
+        }
+
+        function updateHistory(newKey) {
+            historyQueue.unshift(newKey);
+            if (historyQueue.length > maxHistory) {
+                historyQueue.pop();
+            }
+            
+            const historyHtml = historyQueue.map(k => `<span class="history-item">${k}</span>`).join('');
+            setContent('history-content', historyHtml);
+        }
+
+        // Listen for the custom event dispatched by the Python script (OBS)
+        window.addEventListener('keyboard_event', (event) => {
+            try {
+                // Broadcast the event data
+                keyboardChannel.postMessage(event.detail);
+
+                const keyText = event.detail.key;
+                
+                // If key is empty string, it might be a clear signal, but typically we get text
+                if (!keyText) return;
+
+                // Update Main Key Display
+                setContent('key-content', `<span class="key-display">${keyText}</span>`);
+                
+                // Update History
+                updateHistory(keyText);
+                
+                // Flash the card
+                flashCard('key-card');
+                flashCard('history-card');
+
+            } catch (e) {
+                console.error('Error handling keyboard_event', e);
+            }
+        });
+        
+        // For testing outside of OBS:
+        // You can dispatch a simulated event in the console:
+        // window.dispatchEvent(new CustomEvent('keyboard_event', { detail: { key: "Ctrl+C" } }))
+    </script>
+</body>
+</html>
