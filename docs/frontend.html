@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="./">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Frontend Interfaces &#8212; Python Keyboard Input 0.1 documentation</title>
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=5ecbeea2" />
+    <link rel="stylesheet" type="text/css" href="_static/basic.css?v=b08954a9" />
+    <link rel="stylesheet" type="text/css" href="_static/alabaster.css?v=27fed22d" />
+    <script src="_static/documentation_options.js?v=2709fde1"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="prev" title="Backend Scripts" href="backend.html" />
+   
+  <link rel="stylesheet" href="_static/custom.css" type="text/css" />
+  
+
+  
+  
+
+  </head><body>
+  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          
+
+          <div class="body" role="main">
+            
+  <section id="frontend-interfaces">
+<h1>Frontend Interfaces<a class="headerlink" href="#frontend-interfaces" title="Link to this heading">¶</a></h1>
+<p>This project includes HTML files for visualizing the input data.</p>
+<section id="keyboard-monitor-keyboard-monitor-html">
+<h2>Keyboard Monitor (keyboard_monitor.html)<a class="headerlink" href="#keyboard-monitor-keyboard-monitor-html" title="Link to this heading">¶</a></h2>
+<p>The primary visualizer designed to be loaded as a Browser Source in OBS.</p>
+<ul class="simple">
+<li><p><strong>Function</strong>: Receives keyboard events from the Python script and broadcasts them.</p></li>
+<li><p><strong>Events</strong>: Listens for <code class="docutils literal notranslate"><span class="pre">keyboard_event</span></code>.</p></li>
+<li><p><strong>Channels</strong>: Broadcasts on <code class="docutils literal notranslate"><span class="pre">keyboard_event</span></code> channel.</p></li>
+</ul>
+</section>
+<section id="keyboard-listener-keyboard-listener-html">
+<h2>Keyboard Listener (keyboard_listener.html)<a class="headerlink" href="#keyboard-listener-keyboard-listener-html" title="Link to this heading">¶</a></h2>
+<p>A diagnostic or secondary display tool.</p>
+<ul class="simple">
+<li><p><strong>Function</strong>: Listens for broadcasted events from the Monitor and logs them.</p></li>
+<li><p><strong>Usage</strong>: Open in a separate browser window to debug or monitor events externally.</p></li>
+</ul>
+</section>
+</section>
+
+
+          </div>
+          
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper">
+<h1 class="logo"><a href="index.html">Python Keyboard Input</a></h1>
+
+
+
+
+
+
+
+
+
+<search id="searchbox" style="display: none" role="search">
+    <div class="searchformwrapper">
+    <form class="search" action="search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Search"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script><h3>Navigation</h3>
+<p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="backend.html">Backend Scripts</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Frontend Interfaces</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#keyboard-monitor-keyboard-monitor-html">Keyboard Monitor (keyboard_monitor.html)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#keyboard-listener-keyboard-listener-html">Keyboard Listener (keyboard_listener.html)</a></li>
+</ul>
+</li>
+</ul>
+
+<div class="relations">
+<h3>Related Topics</h3>
+<ul>
+  <li><a href="index.html">Documentation overview</a><ul>
+      <li>Previous: <a href="backend.html" title="previous chapter">Backend Scripts</a></li>
+  </ul></li>
+</ul>
+</div>
+
+
+
+
+
+
+
+
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="footer">
+      &#169;2026, Jon Wood.
+      
+      |
+      Powered by <a href="https://www.sphinx-doc.org/">Sphinx 9.0.4</a>
+      &amp; <a href="https://alabaster.readthedocs.io">Alabaster 1.0.0</a>
+      
+      |
+      <a href="_sources/frontend.rst.txt"
+          rel="nofollow">Page source</a>
+    </div>
+
+    
+
+    
+  </body>
+</html>
